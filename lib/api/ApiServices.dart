@@ -8,7 +8,6 @@ import 'package:bill_n_stock/api/ApiResponseStatus.dart';
 import 'package:bill_n_stock/model/user_model.dart';
 import 'package:bill_n_stock/helper/pref.dart';
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_easyloading/flutter_easyloading.dart';
 import 'package:http/http.dart' as http;
 
@@ -59,28 +58,6 @@ class ApiServices {
       headers['Authorization'] = 'Bearer ${user!.token}';
       headers['userId'] = '${user!.userId}';
     }
-  }
-
-  Future<HttpClient> createSecuredClient() async {
-    SecurityContext context = SecurityContext(withTrustedRoots: false);
-
-    try {
-      final sslCert = await rootBundle.load(
-        'assets/certificates/wildcard_krushipragati_co_in.crt',
-      );
-      // final sslCert = await rootBundle.load('assets/certificates/wildcard_amnex_co_in_full_chain.crt');
-
-      context.setTrustedCertificatesBytes(sslCert.buffer.asUint8List());
-    } catch (e) {
-      print("Error loading certificate: $e");
-    }
-
-    HttpClient client = HttpClient(context: context);
-    client.badCertificateCallback = (cert, host, port) {
-      // Perform additional checks if necessary
-      return false; // Reject untrusted certificates
-    };
-    return client;
   }
 
   Future<Result<dynamic, HttpException>> makePostRequest(
@@ -609,8 +586,7 @@ class ApiServices {
     log('Headers: $headers');
 
     try {
-      // Create secure client
-      var httpClient = await createSecuredClient();
+      final httpClient = HttpClient();
 
       // Build POST request
       final HttpClientRequest request = await httpClient

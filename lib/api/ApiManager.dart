@@ -1,14 +1,10 @@
-enum BaseUrl { local, staging, live }
+enum BaseUrl { local }
 
 extension BaseUrlExtention on BaseUrl {
   String get url {
     switch (this) {
       case BaseUrl.local:
         return 'http://192.168.29.223:8080/';
-      case BaseUrl.staging:
-        return 'https://staging-advisorykp.amnex.co.in/';
-      case BaseUrl.live:
-        return 'https://advisory.krushipragati.co.in/';
     }
   }
 }
